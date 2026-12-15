@@ -1,0 +1,499 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: Arial, Helvetica, sans-serif;
+
+    gap: 0.8rem;
+    background-color: rgb(88, 189, 214);
+    height: 6rem;
+    padding: 0.8rem;
+    width: 100%;
+    border-radius: 3px;
+}
+
+nav h1 {
+    margin-left: 1rem;
+    color: rgb(255, 255, 255);
+    font-size: 2.5rem;
+}
+
+nav a {
+    margin-right: 0.5rem;
+    text-decoration: none;
+    color: white;
+    font-size: 1.2rem;
+}
+
+
+nav a:hover {
+    color: rgb(59, 144, 212);
+}
+
+.texto-animado {
+    width: 100%;
+    height: 3.5rem;
+    border-bottom: 2px solid rgb(253, 88, 165);
+    overflow: hidden;
+    padding: 1rem 0;
+}
+
+.texto-animado-conteudo {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    gap: 1rem;
+    animation: animarTexto 30s linear infinite;
+    justify-content: center;
+}
+
+.texto-animado-conteudo p {
+    font-size: 1.2rem;
+    color: rgb(253, 88, 165);
+}
+
+@keyframes animarTexto {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+main {
+    margin-top: 2rem;
+}
+
+.banner {
+    width: 100%;
+    color: rgb(88, 189, 214);
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.banner-text {
+    width: 40rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0.7rem;
+    margin-left: 13rem;
+    margin-bottom: 15rem;
+}
+
+.banner h1 {
+    font-size: 3rem;
+}
+
+.banner p {
+
+    font-size: 1.2rem;
+}
+
+.banner .botao-conhecer {
+    margin-left: 11rem;
+    min-width: 10rem;
+    min-height: 3rem;
+    border-radius: 8px;
+    border: none;
+    background-color: rgb(253, 88, 165);
+    color: white;
+    font-size: 1.2rem;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.banner .botao-conhecer:hover {
+    background-color: rgb(250, 43, 181);
+    cursor: pointer;
+}
+
+.banner-animation {
+    position: relative;
+    width: 70rem;
+    height: 700px;
+    overflow: hidden;
+}
+
+.banner-animation img {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 5rem;
+    margin-left: 12rem;
+    object-fit: cover;
+    width: 18rem;
+    z-index: 0;
+}
+
+
+.dog {
+    position: absolute;
+    border-radius: 50%;
+    width: 50px;
+    background-color: rgb(88, 189, 214);
+    height: 50px;
+    right: 48rem;
+    top: 90px;
+    animation: entrarEsquerda 2s ease-in-out;
+}
+
+.cat {
+    position: absolute;
+    border-radius: 50%;
+    width: 50px;
+    background-color: rgb(235, 70, 166);
+    height: 50px;
+    right: 28rem;
+    top: 260px;
+    z-index: 1;
+    animation: entrarEsquerda 2s ease-in-out;
+}
+
+@keyframes entrarEsquerda {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+#cards h1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 3rem;
+    font-size: 2.2rem;
+    color: rgb(88, 189, 214);
+}
+
+.mensagem-sem-animais {
+    margin: 2rem 1rem;
+    color: rgb(42, 127, 149);
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+}
+
+.card-container {
+    width: 100%;
+    margin-bottom: 3rem;
+    overflow: hidden;
+}
+
+.card-track {
+    display: flex;
+    width: max-content;
+    animation: animarCards 32s linear infinite;
+}
+
+.card-group {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 1rem;
+    padding-right: 1rem;
+}
+
+.card-container:hover .card-track,
+.card-container:focus-within .card-track,
+.card-container.animacao-pausada .card-track {
+    animation-play-state: paused;
+}
+
+@keyframes animarCards {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+    flex: 0 0 19rem;
+    height: 31rem;
+    background-color: rgb(88, 189, 214);
+    border: 4px solid rgb(24, 60, 219);
+    border-radius: 8px;
+    padding: 0.6rem;
+    color: white;
+
+}
+
+.card[hidden] {
+    display: none;
+}
+
+.botao-favorito {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgb(255 255 255 / 75%);
+    border-radius: 50%;
+    background: white;
+    color: rgb(199, 104, 178);
+    box-shadow: 0 2px 6px rgb(0 0 0 / 18%);
+    cursor: pointer;
+    transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.botao-favorito span {
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.botao-favorito:hover {
+    transform: scale(1.08);
+}
+
+.botao-favorito[aria-pressed="true"] {
+    background: #fff0f7;
+    color: #e52383;
+}
+
+.botao-favorito:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+
+.card-1 {
+    background-color: rgb(199, 104, 178);
+    border: 4px solid rgb(240, 8, 209);
+}
+
+.card-4 {
+    background-color: rgb(199, 104, 178);
+    border: 4px solid rgb(240, 8, 209);
+}
+
+.card-7 {
+    background-color: rgb(199, 104, 178);
+    border: 3px solid rgb(240, 8, 209);
+}
+
+.card img {
+    object-fit: cover;
+    display: flex;
+    margin-left: 2rem;
+    width: 9rem;
+    height: 9rem;
+    border-radius: 50%;
+}
+
+.agendar-pink-card {
+    margin-top: .8rem;
+    width: 6rem;
+    height: 2rem;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 3rem;
+    color: black;
+    border: 1px solid rgb(224, 12, 161);
+    color: rgb(253, 88, 165);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.agendar-blue-card {
+    margin-top: .8rem;
+    width: 6rem;
+    height: 2rem;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 3rem;
+    color: black;
+    border: 1px solid rgb(91, 15, 231);
+    color: rgb(68, 134, 209);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+#formulario-adocao {
+    width: min(92vw, 32rem);
+    max-height: 90vh;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    color: #333;
+}
+
+#formulario-adocao::backdrop {
+    background: rgb(0 0 0 / 55%);
+}
+
+#formulario-inscricao {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 2rem;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+#formulario-inscricao h2 {
+    color: rgb(59, 144, 212);
+    padding-right: 1.5rem;
+}
+
+#formulario-inscricao label {
+    font-weight: 600;
+}
+
+#formulario-inscricao input,
+#formulario-inscricao textarea {
+    width: 100%;
+    padding: 0.65rem;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+    font: inherit;
+}
+
+#formulario-inscricao input[readonly] {
+    background: #f2f2f2;
+}
+
+.fechar-formulario {
+    position: absolute;
+    top: 0.7rem;
+    right: 0.9rem;
+    border: 0;
+    background: transparent;
+    color: #555;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+.enviar-inscricao {
+    margin-top: 0.5rem;
+    padding: 0.8rem;
+    border: 0;
+    border-radius: 7px;
+    background: rgb(253, 88, 165);
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+#mensagem-formulario {
+    color: #256d3b;
+}
+
+.rodape {
+    background: rgb(42, 127, 149);
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.rodape-conteudo {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.5fr;
+    gap: 2rem;
+    max-width: 75rem;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+.rodape-conteudo section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.rodape-logo {
+    color: white;
+    font-size: 2rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.rodape-logo span {
+    color: rgb(255, 166, 207);
+}
+
+.rodape-conteudo h2 {
+    margin-bottom: 0.25rem;
+    font-size: 1.1rem;
+}
+
+.rodape-conteudo p {
+    max-width: 24rem;
+    line-height: 1.6;
+}
+
+.rodape a:not(.rodape-logo) {
+    color: white;
+    text-decoration: none;
+}
+
+.rodape a:not(.rodape-logo):hover {
+    text-decoration: underline;
+}
+
+.rodape-base {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 2rem;
+    border-top: 1px solid rgb(255 255 255 / 25%);
+    font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card-container {
+        overflow-x: auto;
+    }
+
+    .card-track {
+        animation: none;
+    }
+
+    .botao-favorito {
+        transition: none;
+    }
+
+}
+
+@media (max-width: 640px) {
+    .rodape-conteudo {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+        padding: 2.5rem 1.25rem;
+    }
+
+    .rodape-base {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 1rem 1.25rem;
+    }
+}
